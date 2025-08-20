@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive kunju's Grievance</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #ff4b7d, #1a001f 70%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating glowing orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff33cc, transparent);
+      width: 200px;
+      height: 200px;
+      opacity: 0.4;
+      transition: transform 0.2s ease-out;
+    }
+
+    .orb:nth-child(1) { top: 10%; left: 15%; }
+    .orb:nth-child(2) { bottom: 20%; right: 20%; }
+    .orb:nth-child(3) { top: 30%; right: 10%; }
+
+    /* Glow trail */
+    .trail {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 51, 204, 0.8), transparent);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: fadeOut 1s forwards;
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(3); }
+    }
+
+    .login-box {
+      background: rgba(20, 0, 30, 0.85);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0px 0px 40px rgba(255, 0, 128, 0.8);
+      width: 380px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+    }
+
+    .login-box h2 {
+      margin-bottom: 1.5rem;
+      color: #ff33cc;
+      font-size: 2.2rem;
+      text-shadow: 0px 0px 20px #ff66cc, 0px 0px 40px #ff0099;
+      letter-spacing: 2px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 1rem;
+      margin: 0.8rem 0;
+      border: none;
+      border-radius: 15px;
+      outline: none;
+      font-size: 1rem;
+      background: #111;
+      color: #fff;
+      box-shadow: inset 0px 0px 8px rgba(255, 0, 128, 0.6);
+    }
+
+    .login-box input::placeholder {
+      color: #ff99cc;
+    }
+
+    .login-box input:focus {
+      border: 2px solid #ff33cc;
+      box-shadow: 0px 0px 12px #ff66cc;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff0099, #ff66cc);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-shadow: 0px 0px 6px #ff66b2;
+    }
+
+    .login-box button:hover {
+      transform: scale(1.1);
+      box-shadow: 0px 0px 25px #ff0099, 0px 0px 50px #ff33cc;
+    }
+
+    .login-box a {
+      display: block;
+      margin-top: 1rem;
+      color: #ff66cc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      text-shadow: 0px 0px 8px #ff0099;
+    }
+
+    .login-box a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+
+  <div class="login-box">
+    <h2>Kunju's Grievance Portal</h2>
+    <form onsubmit="event.preventDefault(); window.location.href='response.html';">
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+       <button type="submit">Login</button>
+
+
+     </form>
+
+
+    <a href="#">Forgot Password?</a>
+  </div>
+
+  <script>
+    const orbs = document.querySelectorAll('.orb');
+    document.addEventListener('mousemove', (e) => {
+      const { clientX, clientY } = e;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      orbs.forEach((orb, i) => {
+        const speed = (i + 1) * 0.03;
+        const x = (clientX - centerX) * speed;
+        const y = (clientY - centerY) * speed;
+        orb.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      // Glow trail effect
+      const trail = document.createElement('div');
+      trail.className = 'trail';
+      trail.style.left = `${clientX}px`;
+      trail.style.top = `${clientY}px`;
+      document.body.appendChild(trail);
+      setTimeout(() => trail.remove(), 1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("IMAGEE/portal.jpg") no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: rgba(255, 192, 203, 0.85); /* pink glass */
+      padding: 30px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #444;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      background: #fff;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 100px;
+    }
+
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background: #d81b60;
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>💌 Submit Grievance Baby</h2>
+
+    <!-- Netlify Form -->
+    <form name="mood-form" method="POST" data-netlify="true" action="thankyou.html">
+      <input type="hidden" name="form-name" value="mood-form">
+
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" placeholder="Enter a short title" required>
+
+      <label for="issue">What's bothering you?</label>
+      <textarea id="issue" name="issue" placeholder="Type your feelings..." required></textarea>
+
+      <label for="mood">Mood:</label>
+      <select id="mood" name="mood" required>
+        <option value="😊">😊 Happy</option>
+        <option value="😔">😔 Sad</option>
+        <option value="😡">😡 Angry</option>
+        <option value="😨">😨 Anxious</option>
+        <option value="😴">😴 Tired</option>
+      </select>
+
+      <label for="severity">Severity (Cat Faces):</label>
+      <select id="severity" name="severity" required>
+        <option value="relaxed">🐱 Relaxed</option>
+        <option value="okay">😺 Okay</option>
+        <option value="stressed">🙀 Stressed</option>
+        <option value="angry">😾 Angry</option>
+        <option value="furious">😼 Furious</option>
+      </select>
+
+        <form onsubmit="event.preventDefault(); window.location.href='thankyou.html';">
+  <!-- your inputs here -->
+  <button type="submit">Submit</button>
+</form>
+
+
+  </div>
+</body>
+</html>
